@@ -1,12 +1,24 @@
 import { useState } from 'react';
-import { Build, BuildStep } from '../data/builds';
+import { Build } from '../data/builds';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ChevronRight, ChevronLeft, Check, Lightbulb, Package, ListChecks, CircleDot } from 'lucide-react';
+import { ArrowLeft, ChevronRight, ChevronLeft, Check, Lightbulb, Package, ListChecks, Clock, Ruler } from 'lucide-react';
 
 interface BuildDetailProps {
   build: Build;
   onBack: () => void;
 }
+
+const categoryEmojis: Record<string, string> = {
+  'Houses': '🏠',
+  'Castles & Forts': '🏰',
+  'Farms & Animals': '🌾',
+  'Redstone': '⚙️',
+  'Decoration': '🎨',
+  'Transportation': '🚂',
+  'Monuments': '🗿',
+  'Underground': '⛏️',
+  'Fantasy': '✨',
+};
 
 const difficultyColors: Record<string, string> = {
   'Beginner': 'bg-green-500/20 text-green-300 border-green-500/30',
@@ -113,7 +125,7 @@ export default function BuildDetail({ build, onBack }: BuildDetailProps) {
         className="max-w-4xl mx-auto px-4 pt-8 pb-6"
       >
         <div className="flex items-start gap-4">
-          <span className="text-5xl">{build.emoji}</span>
+          <span className="text-5xl">{categoryEmojis[build.category] || '🏗️'}</span>
           <div className="flex-1">
             <h1 className="text-3xl md:text-4xl font-black text-white mb-2">
               {build.name}
@@ -124,6 +136,16 @@ export default function BuildDetail({ build, onBack }: BuildDetailProps) {
               </span>
               <span className="text-gray-500 text-sm">•</span>
               <span className="text-gray-400 text-sm">{build.category}</span>
+              <span className="text-gray-500 text-sm">•</span>
+              <span className="text-gray-400 text-sm flex items-center gap-1">
+                <Ruler className="w-3 h-3" />
+                {build.size}
+              </span>
+              <span className="text-gray-500 text-sm">•</span>
+              <span className="text-gray-400 text-sm flex items-center gap-1">
+                <Clock className="w-3 h-3" />
+                {build.timeEstimate}
+              </span>
               <span className="text-gray-500 text-sm">•</span>
               <span className="text-gray-400 text-sm">{totalSteps} steps</span>
             </div>
@@ -158,8 +180,11 @@ export default function BuildDetail({ build, onBack }: BuildDetailProps) {
                     transition={{ delay: index * 0.05 }}
                     className="flex items-center gap-2 bg-gray-900/40 rounded-lg px-3 py-2 border border-gray-700/30"
                   >
-                    <span className="w-2 h-2 bg-amber-400 rounded-full flex-shrink-0"></span>
-                    <span className="text-gray-200 text-sm">{material}</span>
+                    <span className="text-lg flex-shrink-0">{material.emoji}</span>
+                    <div className="min-w-0">
+                      <span className="text-gray-200 text-sm block truncate">{material.block}</span>
+                      <span className="text-gray-500 text-xs">×{material.quantity}</span>
+                    </div>
                   </motion.div>
                 ))}
               </div>
@@ -226,7 +251,7 @@ export default function BuildDetail({ build, onBack }: BuildDetailProps) {
             {/* Step Content */}
             <div className="px-6 py-6">
               <p className="text-gray-200 text-lg leading-relaxed mb-4">
-                {build.steps[currentStep].description}
+                {build.steps[currentStep].instruction}
               </p>
 
               {build.steps[currentStep].tip && (

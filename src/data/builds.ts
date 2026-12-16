@@ -36,6 +36,8 @@ export const categories = [
   "Fantasy",
 ];
 
+export const difficulties = ["Beginner", "Intermediate", "Advanced", "Expert"] as const;
+
 export const builds: Build[] = [
   // === HOUSES (1-20) ===
   {

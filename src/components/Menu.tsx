@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Build, categories, difficulties } from '../data/builds';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, ChevronDown, Hammer, Sword, Home, TreePine, Castle, Ship, Wrench, Sparkles } from 'lucide-react';
+import { Search, Filter, ChevronDown, Hammer, Sword, Home, TreePine, Castle, Ship, Wrench, Sparkles, Wheat, Mountain, Palette } from 'lucide-react';
 
 interface MenuProps {
   builds: Build[];
@@ -9,21 +9,27 @@ interface MenuProps {
 }
 
 const categoryIcons: Record<string, React.ReactNode> = {
-  'Housing': <Home className="w-4 h-4" />,
-  'Medieval': <Castle className="w-4 h-4" />,
-  'Functional': <Wrench className="w-4 h-4" />,
-  'Infrastructure': <Wrench className="w-4 h-4" />,
-  'Coastal': <Ship className="w-4 h-4" />,
-  'Nature': <TreePine className="w-4 h-4" />,
+  'Houses': <Home className="w-4 h-4" />,
+  'Castles & Forts': <Castle className="w-4 h-4" />,
+  'Farms & Animals': <Wheat className="w-4 h-4" />,
+  'Redstone': <Wrench className="w-4 h-4" />,
+  'Decoration': <Palette className="w-4 h-4" />,
+  'Transportation': <Ship className="w-4 h-4" />,
+  'Monuments': <Mountain className="w-4 h-4" />,
+  'Underground': <Mountain className="w-4 h-4" />,
   'Fantasy': <Sparkles className="w-4 h-4" />,
-  'Asian': <Castle className="w-4 h-4" />,
-  'Vehicles': <Ship className="w-4 h-4" />,
-  'Decorative': <Sparkles className="w-4 h-4" />,
-  'Bases': <Sword className="w-4 h-4" />,
-  'Modern': <Home className="w-4 h-4" />,
-  'Historical': <Castle className="w-4 h-4" />,
-  'Sci-Fi': <Sparkles className="w-4 h-4" />,
-  'Entertainment': <Sword className="w-4 h-4" />,
+};
+
+const categoryEmojis: Record<string, string> = {
+  'Houses': '🏠',
+  'Castles & Forts': '🏰',
+  'Farms & Animals': '🌾',
+  'Redstone': '⚙️',
+  'Decoration': '🎨',
+  'Transportation': '🚂',
+  'Monuments': '🗿',
+  'Underground': '⛏️',
+  'Fantasy': '✨',
 };
 
 const difficultyColors: Record<string, string> = {
@@ -71,7 +77,7 @@ export default function Menu({ builds, onSelectBuild }: MenuProps) {
             </h1>
           </div>
           <p className="text-gray-300 text-lg md:text-xl font-medium mt-3">
-            25 Step-by-Step Minecraft Building Guides
+            {builds.length} Step-by-Step Minecraft Building Guides
           </p>
           <div className="flex items-center justify-center gap-2 mt-2">
             <Hammer className="w-4 h-4 text-amber-400" />
@@ -148,7 +154,7 @@ export default function Menu({ builds, onSelectBuild }: MenuProps) {
                         >
                           All
                         </button>
-                        {categories.map(cat => (
+                        {categories.filter(c => c !== 'All').map(cat => (
                           <button
                             key={cat}
                             onClick={() => setSelectedCategory(cat === selectedCategory ? null : cat)}
@@ -230,7 +236,7 @@ export default function Menu({ builds, onSelectBuild }: MenuProps) {
               <div className="relative z-10">
                 {/* Emoji & Category */}
                 <div className="flex items-start justify-between mb-3">
-                  <span className="text-3xl">{build.emoji}</span>
+                  <span className="text-3xl">{categoryEmojis[build.category] || '🏗️'}</span>
                   <span className={`text-xs px-2 py-0.5 rounded-full border font-medium ${difficultyColors[build.difficulty]}`}>
                     {build.difficulty}
                   </span>
@@ -241,9 +247,9 @@ export default function Menu({ builds, onSelectBuild }: MenuProps) {
                   {build.name}
                 </h3>
 
-                {/* Category */}
+                {/* Category & Size */}
                 <p className="text-gray-500 text-xs font-medium uppercase tracking-wider mb-2">
-                  {build.category}
+                  {build.category} • {build.size}
                 </p>
 
                 {/* Description */}
@@ -251,7 +257,7 @@ export default function Menu({ builds, onSelectBuild }: MenuProps) {
                   {build.description}
                 </p>
 
-                {/* Steps count */}
+                {/* Steps count & time */}
                 <div className="mt-3 flex items-center gap-2">
                   <div className="flex items-center gap-1 text-gray-500 text-xs">
                     <span className="inline-block w-2 h-2 bg-green-500 rounded-full"></span>
@@ -259,7 +265,7 @@ export default function Menu({ builds, onSelectBuild }: MenuProps) {
                   </div>
                   <div className="flex items-center gap-1 text-gray-500 text-xs">
                     <span className="inline-block w-2 h-2 bg-amber-500 rounded-full"></span>
-                    {build.materials.length} materials
+                    {build.timeEstimate}
                   </div>
                 </div>
               </div>
